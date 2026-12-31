@@ -43,10 +43,10 @@ body[data-tela=capa] #capa,body[data-tela=mapa] #mapa,body[data-tela=jogo] #jogo
 <canvas id="tela" aria-label="Cenário do jogo"></canvas>
 
 <style>
-#capa .meio{position:absolute;left:0;right:0;top:max(calc(var(--st) + 8px),var(--topo,70px));display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1.5cqh,14px);text-align:center;padding:0 16px}
+#capa .meio,#capa .pe{translate:var(--dv,0)}#capa .meio{position:absolute;left:0;right:0;top:max(calc(var(--st) + 8px),var(--topo,70px));display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1.5cqh,14px);text-align:center;padding:0 16px}
 #logo{position:relative;margin:0;width:min(74cqw,690px,62cqh)}#logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(60,20,10,.4))}#logo i{position:absolute;inset:0;overflow:hidden;-webkit-mask:var(--logo,url(ui/logo.webp)) center/100% 100%;mask:var(--logo,url(ui/logo.webp)) center/100% 100%}#logo i::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:26%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);transform:translateX(-150%) skewX(-20deg);animation:reflexo 6s 1.2s infinite}@keyframes reflexo{0%{transform:translateX(-150%) skewX(-20deg)}22%,to{transform:translateX(520%) skewX(-20deg)}}
 #jogar{font-size:36px;min-height:84px;min-width:240px;border-width:24px 36px;border-image-source:url(ui/bt_r.webp);border-image-width:24px 36px}
-#capa .pe{position:absolute;left:calc(var(--sl) + 16px);right:calc(var(--sr) + 16px);bottom:calc(var(--sb) + 10px);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px}#capa .pe button{background:none;border:0;min-height:44px;padding:4px 12px;font:400 21px Titulo,Impact,sans-serif;color:#fff;text-shadow:0 2px 3px rgba(10,30,40,.75);opacity:.92;cursor:pointer}#capa .pe button:hover{opacity:1;color:#ffe08a}
+#capa .pe{position:absolute;left:16px;right:16px;bottom:calc(var(--sb) + 10px);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px}#capa .pe button{background:none;border:0;min-height:44px;padding:4px 12px;font:400 21px Titulo,Impact,sans-serif;color:#fff;text-shadow:0 2px 3px rgba(10,30,40,.75);opacity:.92;cursor:pointer}#capa .pe button:hover{opacity:1;color:#ffe08a}
 .cantos{position:absolute;top:calc(var(--st) + 12px);right:calc(var(--sr) + 12px);display:flex;gap:8px;align-items:center}
 @container app (max-width:620px){#capa .meio{top:calc(var(--st) + 70px)}#capa .pe button{font-size:19px}}
 @container app (max-height:520px){#logo{width:min(40cqw,70cqh)}#jogar{font-size:26px;min-height:58px;min-width:190px;border-width:17px 26px;border-image-width:17px 26px}#capa .pe{bottom:calc(var(--sb) + 2px)}#capa .pe button{font-size:18px}}
@@ -105,6 +105,9 @@ body[data-tela=capa] #capa,body[data-tela=mapa] #mapa,body[data-tela=jogo] #jogo
 .setaA{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}.setaA svg{position:absolute;left:-26px;top:-29px;width:52px;height:58px;fill:#ffc93c;stroke:#3a1c0e;stroke-width:5;stroke-linejoin:round;filter:drop-shadow(0 4px 3px rgba(0,0,0,.5));animation:setaA .55s infinite alternate ease-in-out}@keyframes setaA{from{transform:translateY(-9px)}to{transform:translateY(4px)}}.setaA.chama svg{animation:setaB .4s 2}@keyframes setaB{40%{transform:translateY(8px) scale(1.35)}}
 .falaA{position:absolute;left:0;top:0;width:min(370px,46cqw);display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px 10px 12px;border-radius:13px;background:#2b1f17;color:#f6ead0;box-shadow:0 0 0 2.5px #1d140f,inset 0 0 0 2px #a07a45,0 8px 16px rgba(0,0,0,.45);font-size:18px;line-height:1.28;cursor:default}.falaA>span{width:58px;height:58px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #a07a45,0 0 0 5px #1d140f;margin:4px 0 0 4px}.falaA>span img{width:100%;height:100%;object-fit:cover}.falaA p{margin:0}.falaA b{font-weight:800;color:#ffd564}.falaA footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:5px;min-height:34px}.falaA .pulaA{min-height:34px;padding:0;font-weight:700;font-size:15px;color:#c9ad80;text-decoration:underline}.falaA .bt{font-size:19px;margin:0}.okm{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#5fa52c;color:#fff;box-shadow:0 0 0 2px #1d140f;vertical-align:-6px;margin:0 2px}.okm svg{width:17px;height:17px}
 @container app (max-height:470px){.falaA{font-size:16px;gap:10px;padding:9px 12px 7px 10px;width:min(330px,42cqw)}.falaA>span{width:46px;height:46px}.falaA .bt{font-size:17px}}
+.folheto.larga>footer>.bt:only-child{margin-left:auto}
+/* Arena ainda fechada */
+.trancada{position:relative}.trancada>img{filter:saturate(.45) brightness(.72)}.trancada>i{position:absolute;left:50%;top:34%;width:82px;height:82px;margin:-41px 0 0 -41px;display:grid;place-items:center;background:url(ui/ro_cinza.webp) center/100% 100%;color:#fff3d2;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}.trancada>i svg{width:40px;height:40px}.promete{list-style:none;margin:0;padding:0;display:grid;gap:9px}.promete li{display:flex;align-items:center;gap:11px;line-height:1.22}.promete img{flex:none;width:36px;height:36px}.caminho{position:relative;height:36px;border-radius:10px;background:#2b1a14;box-shadow:inset 0 0 0 2.5px #a07a45;overflow:hidden}.caminho u{position:absolute;left:4px;top:4px;bottom:4px;max-width:calc(100% - 8px);border-radius:7px;background:linear-gradient(#ffd564,#e8932a);text-decoration:none}.caminho b{position:absolute;inset:0;display:grid;place-items:center;font:400 19px/1 Titulo,Impact,sans-serif;color:#fff3d2;-webkit-text-stroke:4px #2b1a14;paint-order:stroke fill;padding-bottom:2px}@container app (max-height:520px){.trancada>i{width:60px;height:60px;margin:-30px 0 0 -30px}.trancada>i svg{width:29px;height:29px}.promete{gap:5px;font-size:15.500px}.promete img{width:28px;height:28px}.caminho{height:31px}.caminho b{font-size:17px}}
 /* explicação das estrelas */
 .expl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 22px}.expl h3{margin:0 0 7px}.expl ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.expl li{display:flex;align-items:center;gap:10px;font-weight:700;line-height:1.15}.expl li span{flex:none;display:flex}.expl li img{width:32px;height:32px;margin-right:-4px}.metais{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metais article{display:grid;justify-items:center;padding:8px 4px 9px;background:#faf1da;border:2.5px solid #b39464;border-radius:11px;text-align:center}.metais article>img{width:54px;height:54px}.metais b{font:400 19px/1.1 Titulo,Impact,sans-serif;color:#3a2217;text-transform:capitalize}.metais span{font-size:15px;line-height:1.15}.metais em{display:flex;align-items:center;gap:2px;margin-top:5px;padding:0 10px 1px 5px;border-radius:9px;background:#2b1a14;color:#ffe08a;font:400 20px/27px Titulo,Impact,sans-serif}.metais em img{width:23px;height:23px}.expl p{margin:0;display:flex;align-items:center;gap:10px;line-height:1.25}.expl p img{flex:none;width:36px;height:36px}
 .zerar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 26px;align-items:center}.zerar p{margin:0 0 9px;line-height:1.28}.zerar .pede{font-weight:700;margin-bottom:4px}.pin{display:inline-block;font:400 40px/1 Titulo,Impact,sans-serif;letter-spacing:.22em;padding:7px 8px 10px 20px;border-radius:11px;background:#2b1a14;color:#ffd564;box-shadow:inset 0 0 0 2px #a07a45}.casas{display:flex;gap:8px;margin-top:11px}.casas i{width:46px;height:50px;border-radius:10px;background:#faf1da;border:2.5px solid #b39464;display:grid;place-items:center;font:400 30px/1 Titulo,Impact,sans-serif;font-style:normal;color:#3a2217}.casas.certo i{background:#cfeaa6;border-color:#4f9a3a}.casas.errado i{background:#f6c3b2;border-color:#b8382a}.casas.errado{animation:nega2 .4s}@keyframes nega2{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
@@ -683,7 +686,6 @@ const TEXTOS = {
 "Constelação": ["Constellation","Constelación","星座"],
 "Junte 50 estrelas.": ["Collect 50 stars.","Reúne 50 estrellas.","收集 50 颗星。"],
 "Resistência": ["Endurance","Resistencia","坚忍不拔"],
-"Chegue à onda 20 no modo infinito.": ["Reach wave 20 in endless mode.","Llega a la oleada 20 en el modo infinito.","在无尽模式中到达第 20 波。"],
 "Falha ao carregar ": ["Failed to load ","Error al cargar ","加载失败："],
 "Crítico!": ["Critical!","¡Crítico!","暴击！"],
 "Invencível": ["Invincible","Invencible","无敌"],
@@ -698,7 +700,6 @@ const TEXTOS = {
 "Ano": ["Year","Año","今年"],
 "Todos os tempos": ["All time","Histórico","历史"],
 "Ondas infinitas": ["Endless waves","Oleadas infinitas","无尽敌潮"],
-"Vença a fase {0} para lutar por pontos": ["Win stage {0} to fight for points","Gana la fase {0} para luchar por puntos","通过第 {0} 关后即可争夺积分"],
 "A arena vista de cima, com a plateia nas arquibancadas": ["The arena seen from above, with the crowd in the stands","La arena vista desde arriba, con el público en las gradas","俯瞰竞技场，看台上坐满观众"],
 "Herói": ["Hero","Héroe","英雄"],
 "Trocar": ["Change","Cambiar","更换"],
@@ -710,11 +711,8 @@ const TEXTOS = {
 "Editar": ["Edit","Editar","编辑"],
 "Entrar no ranking": ["Join the ranking","Entrar en el ranking","加入排行榜"],
 "Ranking": ["Ranking","Ranking","排行榜"],
-"Esta luta não vale ponto.": ["This fight doesn't score.","Esta lucha no da puntos.","本场战斗不计分。"],
 "Lutar": ["Fight","Luchar","战斗"],
 "Experimentar": ["Try","Probar","试玩"],
-"Experimentando a Arena": ["Trying out the Arena","Probando la Arena","竞技场试玩"],
-"Esta luta não conta para os seus recordes.": ["This fight doesn't count toward your records.","Esta lucha no cuenta para tus récords.","本场战斗不计入你的纪录。"],
 "Seu nome no ranking": ["Your ranking name","Tu nombre en el ranking","你的排行榜名字"],
 "Nome": ["Name","Nombre","名字"],
 "País": ["Country","País","国家/地区"],
@@ -738,14 +736,11 @@ const TEXTOS = {
 "O primeiro lugar está livre.": ["First place is up for grabs.","El primer puesto está libre.","第一名虚位以待。"],
 "Vença a fase {0} para abrir a Arena e ser o primeiro.": ["Win stage {0} to open the Arena and be the first.","Gana la fase {0} para abrir la Arena y ser el primero.","通过第 {0} 关开启竞技场，抢占第一。"],
 "pontos": ["points","puntos","分"],
-"Experiência na Arena": ["Arena Trial","Prueba en la Arena","竞技场试玩"],
 "Novo recorde!": ["New record!","¡Nuevo récord!","新纪录！"],
-"não vale ponto": ["doesn't score","no da puntos","不计分"],
 "recorde {0}": ["record {0}","récord {0}","纪录 {0}"],
 "ondas": ["waves","oleadas","波"],
 "derrotados": ["defeated","derrotados","击败"],
 "de luta": ["of fighting","de lucha","战斗时长"],
-"Vença a fase {0} para lutar por pontos.": ["Win stage {0} to fight for points.","Gana la fase {0} para luchar por puntos.","通过第 {0} 关后即可争夺积分。"],
 "Seu melhor resultado até agora.": ["Your best result so far.","Tu mejor resultado hasta ahora.","你目前的最佳成绩。"],
 "Tente passar do seu recorde.": ["Try to beat your record.","Intenta superar tu récord.","试着打破你的纪录。"],
 "Calculando sua posição…": ["Calculating your position…","Calculando tu posición…","正在计算你的排名…"],
@@ -796,9 +791,6 @@ const TEXTOS = {
 "Dificuldade": ["Difficulty","Dificultad","难度"],
 "Inimigos desta fase": ["Enemies in this stage","Enemigos de esta fase","本关敌人"],
 "Vencendo, você libera": ["Win to unlock","Al ganar, desbloqueas","通关可解锁"],
-"Modo infinito{0}": ["Endless mode{0}","Modo infinito{0}","无尽模式{0}"],
-"· recorde {0}": ["· record {0}","· récord {0}","· 纪录 {0}"],
-"Vença a fase para liberar o modo infinito.": ["Win the stage to unlock endless mode.","Gana la fase para desbloquear el modo infinito.","通过本关即可解锁无尽模式。"],
 "Jogar": ["Play","Jugar","开始游戏"],
 "Primeira vitória no {0}:": ["First win on {0}:","Primera victoria en {0}:","{0}难度首胜："],
 "{0}: {1} de 5": ["{0}: {1} out of 5","{0}: {1} de 5","{0}：{1}/5"],
@@ -1001,7 +993,6 @@ const TEXTOS = {
 "Termine com {0} vidas para ganhar {1} estrelas.": ["Finish with {0} lives to earn {1} stars.","Termina con {0} vidas para ganar {1} estrellas.","剩余 {0} 点生命通关可获得 {1} 颗星。"],
 "Defesa perfeita: ninguém passou!": ["Perfect defense: no one got through!","Defensa perfecta: ¡no pasó nadie!","完美防守：无一漏网！"],
 "Pontuação máxima!": ["Top score!","¡Puntuación máxima!","满分！"],
-"Seu recorde nesta fase: onda {0}.": ["Your record in this stage: wave {0}.","Tu récord en esta fase: oleada {0}.","你在本关的纪录：第 {0} 波。"],
 "vidas": ["lives","vidas","生命"],
 "de batalha": ["of battle","de batalla","战斗时长"],
 "Quem mais passou": ["Who got through most","Quiénes pasaron más","漏网最多的敌人"],
@@ -1202,7 +1193,16 @@ const TEXTOS = {
 "Para confirmar, digite este código:": ["To confirm, type this code:","Para confirmar, escribe este código:","请输入此代码以确认："],
 "Apagar o último número": ["Delete the last digit","Borrar el último número","删除最后一位"],
 "Apagar tudo": ["Erase everything","Borrar todo","全部清除"],
-"A aventura recomeça na fase 1.": ["The adventure starts again at stage 1.","La aventura vuelve a empezar en la fase 1.","冒险将从第1关重新开始。"]
+"A aventura recomeça na fase 1.": ["The adventure starts again at stage 1.","La aventura vuelve a empezar en la fase 1.","冒险将从第1关重新开始。"],
+"Abre quando você vencer a fase {0}": ["Opens when you beat stage {0}","Se abre cuando superes la fase {0}","通关第{0}关后开放"],
+"O que espera você lá dentro": ["What awaits you inside","Lo que te espera dentro","里面有什么"],
+"<b>Ondas infinitas</b>, cada vez mais fortes": ["<b>Endless waves</b>, stronger every time","<b>Oleadas infinitas</b>, cada vez más fuertes","<b>无尽波次</b>，越来越强"],
+"Pontos para bater o seu próprio <b>recorde</b>": ["Points to beat your own <b>record</b>","Puntos para superar tu propio <b>récord</b>","用积分刷新自己的<b>纪录</b>"],
+"Pontos que valem lugar no <b>ranking</b> mundial e do seu país": ["Points that earn you a place in the world and country <b>rankings</b>","Puntos que valen un lugar en la <b>clasificación</b> mundial y de tu país","用积分登上全球和本国<b>排行榜</b>"],
+"Todas as torres e todos os feitiços <b>liberados</b>": ["Every tower and every spell <b>unlocked</b>","Todas las torres y todos los hechizos <b>desbloqueados</b>","所有防御塔和法术全部<b>解锁</b>"],
+"O seu caminho até a Arena": ["Your path to the Arena","Tu camino hasta la Arena","通往竞技场之路"],
+"{0} de {1} fases vencidas": ["{0} of {1} stages beaten","{0} de {1} fases superadas","已通关 {0}/{1} 关"],
+"Chegue à onda 18 na Arena dos Campeões.": ["Reach wave 18 in the Arena of Champions.","Llega a la oleada 18 en la Arena de los Campeones.","在冠军竞技场中到达第 18 波。"]
 }; // português: [inglês, espanhol, chinês simplificado]
 const IDIOMAS = { pt: ['Português', 'pt-BR'], en: ['English', 'en-US'], es: ['Español', 'es-ES'], zh: ['简体中文', 'zh-CN'] };
 /* vale a escolha da pessoa; sem ela, a língua da Steam ou do aparelho; nas outras línguas, inglês */
@@ -1769,10 +1769,10 @@ const FEITOS = [
   { id: 'dificil', nome: TRAD('Desafio aceito'), desc: TRAD('Vença uma fase no Difícil.') },
   { id: 'muitodificil', nome: TRAD('Digno do Olimpo'), desc: TRAD('Vença uma fase no Muito difícil.') },
   { id: 'gladiador', nome: TRAD('Gladiador'), desc: TRAD('Chegue à onda 10 na Arena dos Campeões.') },
+  { id: 'resistencia', nome: TRAD('Resistência'), desc: TRAD('Chegue à onda 18 na Arena dos Campeões.') },
   { id: 'campeao', nome: TRAD('Campeão da Arena'), desc: TRAD('Chegue à onda 25 na Arena dos Campeões.') },
   { id: 'metade', nome: TRAD('Metade do caminho'), desc: TRAD('Vença 12 fases.') },
   { id: 'constelacao', nome: TRAD('Constelação'), desc: TRAD('Junte 50 estrelas.') },
-  { id: 'resistencia', nome: TRAD('Resistência'), desc: TRAD('Chegue à onda 20 no modo infinito.') },
 ];
 </script>
 <script>
@@ -3784,7 +3784,7 @@ const LOJA_WEB = (() => {
   let regua = null;
   if (icone) { document.documentElement.classList.add('icone'); regua = document.createElement('div'); regua.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;visibility:hidden;pointer-events:none'; document.body.append(regua); }
   const altura = () => regua ? Math.max(innerHeight, regua.offsetHeight) : innerHeight;
-  return { altura, versao: () => `Versão de teste 6 · ${innerWidth}×${innerHeight} · ${altura()}`, guarda: async () => {}, le: async () => [], liga: async () => {}, passos: /iPhone|iPod/.test(navigator.userAgent) && !icone, icone };
+  return { altura, versao: () => `Versão de teste 7 · ${innerWidth}×${innerHeight} · ${altura()}`, guarda: async () => {}, le: async () => [], liga: async () => {}, passos: /iPhone|iPod/.test(navigator.userAgent) && !icone, icone };
 })();
 </script>
 <script>
@@ -4063,11 +4063,17 @@ const V = { w: 0, h: 0, dpr: 1, x: W / 2, y: H / 2, z: 1, min: .5, shake: 0 };
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let SC = null, FX = [], AMB = [], clock = 0;
 const s2w = (x, y) => [(x - V.w / 2) / V.z + V.x, (y - V.h / 2) / V.z + V.y], w2s = (x, y) => [(x - V.x) * V.z + V.w / 2, (y - V.y) * V.z + V.h / 2];
+/* faixa da câmera do iPhone, em pontos da tela: o campo de batalha começa depois dela. Só um dos lados tem câmera */
+const SEG = { l: 0, r: 0, el: null };
+function medeCamera() {
+  if (!SEG.el) { SEG.el = document.createElement('i'); SEG.el.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;width:var(--sl);height:var(--sr)'; document.getElementById('app').append(SEG.el); }
+  const l = SEG.el.offsetWidth, r = SEG.el.offsetHeight, g = screen.orientation?.angle ?? window.orientation; SEG.l = l > 20 && (deitado || g !== 270 && g !== -90) ? l + 3 : 0; SEG.r = !deitado && r > 20 && g !== 90 ? r + 3 : 0;
+}
 function resize(keep) {
   V.w = cvs.clientWidth || innerWidth; V.h = cvs.clientHeight || innerHeight; V.dpr = Math.min(2, RITMO.teto, devicePixelRatio || 1); cvs.width = Math.round(V.w * V.dpr); cvs.height = Math.round(V.h * V.dpr);
-  const fit = Math.min(V.w / W, V.h / H); V.min = Math.max(V.w / (W + LX * 2), V.h / (H + BY * 2)); const z = Math.max(V.min, Math.min(fit, V.w / (W + 270))); if (!keep || V.z < V.min) V.z = z; if (!keep) { V.x = W / 2; V.y = H / 2; V.fit = z; } clampCam();
+  medeCamera(); const u = V.w - SEG.l - SEG.r, fit = Math.min(u / W, V.h / H); V.min = Math.max(u / (W + LX * 2), V.h / (H + BY * 2)); const z = Math.max(V.min, Math.min(fit, u / (W + 270))); if (!keep || V.z < V.min) V.z = z; if (!keep) { V.x = W / 2 + (SEG.r - SEG.l) / 2 / z; V.y = H / 2; V.fit = z; } clampCam();
 }
-function clampCam() { V.z = clamp(V.z, V.min, Math.max(2.2, V.min * 2.5)); const hw = V.w / 2 / V.z, hh = V.h / 2 / V.z; V.x = hw * 2 >= W + LX * 2 ? W / 2 : clamp(V.x, -LX + hw, W + LX - hw); V.y = hh * 2 >= H + BY * 2 ? H / 2 : clamp(V.y, -BY + hh, H + BY - hh); }
+function clampCam() { V.z = clamp(V.z, V.min, Math.max(2.2, V.min * 2.5)); const hw = V.w / 2 / V.z, hh = V.h / 2 / V.z, a = hw - LX - SEG.l / V.z, b = W + LX + SEG.r / V.z - hw; V.x = a >= b ? (a + b) / 2 : clamp(V.x, a, b); V.y = hh * 2 >= H + BY * 2 ? H / 2 : clamp(V.y, -BY + hh, H + BY - hh); }
 const shake = n => { if (!calm) V.shake = Math.min(14, Math.max(V.shake, n)); };
 
 /* --- Partículas --- */
@@ -4304,7 +4310,10 @@ function azeite(c, x, y, k) { c.save(); c.translate(x, y); c.scale(k, k * .62); 
 /* cenário parado: com a câmera quieta, ele é ampliado uma vez só e depois apenas copiado, ponto a ponto */
 const FUNDO = { cv: null, chave: "", feito: 0, hora: 0, n: 0 };
 function fundo(c, k) {
-  const pinta = q => { q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'low'; q.drawImage(SC.im, -BX - .5, -BY - .5, W + BX * 2 + 1, H + BY * 2 + 1); if (SC.gente) plateia(q); }; if (V.shake) return pinta(c);
+  const pinta = q => { q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'low'; q.drawImage(SC.im, -BX - .5, -BY - .5, W + BX * 2 + 1, H + BY * 2 + 1);
+    // atrás da câmera do iPhone o cenário acaba: continua espelhado
+    for (const [falta, eixo] of [[-BX - (V.x - V.w / 2 / V.z), -BX], [V.x + V.w / 2 / V.z - W - BX, W + BX]]) if (falta > 0) { const n = falta + 14, e = SC.im.width / (W + BX * 2); q.save(); q.transform(-1, 0, 0, 1, eixo * 2, 0); q.drawImage(SC.im, eixo < 0 ? 0 : SC.im.width - n * e, 0, n * e, SC.im.height, eixo < 0 ? eixo - 1 : eixo - n + 1, -BY - .5, n, H + BY * 2 + 1); q.restore(); }
+    if (SC.gente) plateia(q); }; if (V.shake) return pinta(c);
   const ch = V.x + '|' + V.y + '|' + k + '|' + sim.level + '|' + cvs.width + '|' + cvs.height, F = FUNDO; if (ch !== F.chave || F.im !== SC.im) { F.chave = ch; F.im = SC.im; F.feito = 0; return pinta(c); }
   if (SC.gente && ++F.n > 3 && Math.abs(clock - F.hora) > (GRITO > 0 || clock % 17 < 4 ? .045 : .1)) F.feito = F.n = 0; // a plateia se mexe em ritmo próprio, mais devagar que a luta
   if (!F.feito) { F.hora = clock; const cv = F.cv || (F.cv = mkCanvas(4, 4)); if (cv.width !== cvs.width || cv.height !== cvs.height) { cv.width = cvs.width; cv.height = cvs.height; } const q = F.q || (F.q = cv.getContext('2d', { alpha: false })); q.setTransform(c.getTransform()); pinta(q); F.feito = 1; }
@@ -4377,7 +4386,7 @@ function drawGame(sim, dt, sel) {
 }
 function shadow(c, x, y, r, a) { c.globalAlpha = a; c.drawImage(SHD, x - r, y - r * .5, r * 2, r); c.globalAlpha = 1; }
 const SHD = (() => { const cv = mkCanvas(64, 64), c = cv.getContext('2d'), g = c.createRadialGradient(32, 32, 4, 32, 32, 32); g.addColorStop(0, 'rgba(6,8,18,.95)'); g.addColorStop(.6, 'rgba(6,8,18,.6)'); g.addColorStop(1, 'rgba(6,8,18,0)'); c.fillStyle = g; c.fillRect(0, 0, 64, 64); return cv; })();
-function callPos(i) { const p = SC.paths[i].pts[SC.paths[i].ini / 5 + (LEVELS[sim.level].navios?.includes(i) ? 5 : 17)], x0 = V.x - V.w / 2 / V.z, y0 = V.y - V.h / 2 / V.z; return [clamp(p.x, x0 + 44, x0 + V.w / V.z - 44), clamp(p.y - 6, y0 + 96 / V.z, y0 + V.h / V.z - 130 / V.z)]; }
+function callPos(i) { const p = SC.paths[i].pts[SC.paths[i].ini / 5 + (LEVELS[sim.level].navios?.includes(i) ? 5 : 17)], x0 = V.x - V.w / 2 / V.z, y0 = V.y - V.h / 2 / V.z; return [clamp(p.x, x0 + 44 + SEG.l / V.z, x0 + V.w / V.z - 44 - SEG.r / V.z), clamp(p.y - 6, y0 + 96 / V.z, y0 + V.h / V.z - 130 / V.z)]; }
 /* plateia da Arena: quase todos sentados, alguns se levantam, a ola passa de tempo em tempo e todos pulam quando o ânimo enche */
 let GRITO = 0;
 function plateia(c) {
@@ -4453,8 +4462,9 @@ function respira(c, x, y, t, sx, f) { c.save(); c.translate(x, y); c.transform(1
 const CAPA = { x: 0, y: 0, s: 1, raio: 3, topo: 0 };
 function drawTitle(dt) {
   const c = ctx, im = IMGS['capa_c.webp']?.im, t = calm ? .6 : clock, w = V.w, h = V.h, alto = h > w * 1.15, D = V.dpr; c.setTransform(D, 0, 0, D, 0, 0); if (!im) { c.fillStyle = '#e8a84a'; c.fillRect(0, 0, w, h); return; }
-  const s = Math.max(w / 1536, h / 1024) * 1.015, x = clamp(w / 2 - 800 * s, w - 1536 * s, 0) + (calm ? 0 : Math.sin(t * .16) * 2), y = alto ? 0 : clamp(12 - 143 * s, h - 1024 * s, 0), topo = Math.round(y + 206 * s); if (CAPA.topo !== topo) { CAPA.topo = topo; $('capa').style.setProperty('--topo', topo + 'px'); }
-  c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.drawImage(im, x, y, 1536 * s, 1024 * s);
+  const S1 = SEG.l * .8, S2 = SEG.r * .8, u = w - S1 - S2, s = Math.max(u / 1536, h / 1024) * 1.015, x = S1 + clamp(u / 2 - 800 * s, u - 1536 * s, 0) + (calm ? 0 : Math.sin(t * .16) * 2), y = alto ? 0 : clamp(12 - 143 * s, h - 1024 * s, 0), topo = Math.round(y + 206 * s); if (CAPA.topo !== topo) { CAPA.topo = topo; $('capa').style.setProperty('--topo', topo + 'px'); }
+  c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'medium'; c.drawImage(im, x, y, 1536 * s, 1024 * s); const dv = Math.round((S1 - S2) / 2); if (CAPA.dv !== dv) { CAPA.dv = dv; $('capa').style.setProperty('--dv', dv + 'px'); }
+  for (const e of [x, x + 1536 * s]) if (e > 1 && e < w - 1) { c.save(); c.transform(-1, 0, 0, 1, e * 2, 0); c.drawImage(im, x + (e === x ? -.5 : .5), y, 1536 * s, 1024 * s); c.restore(); } // atrás da câmera, a pintura continua espelhada
   c.save(); c.translate(x, y); c.scale(s, s);
   // luz do Olimpo, lava viva e relâmpagos na tempestade
   glow(c, 805, 160, 190 + Math.sin(t * 1.3) * 14, '#ffe9a0', .3 + .08 * Math.sin(t * 1.3)); const la = IMGS['capa_l.webp']?.im; if (la) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = .32 + .26 * Math.sin(t * 1.7) + .06 * Math.sin(t * 5.3); c.drawImage(la, 1100, 140, 436, 480); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; }
@@ -4556,15 +4566,21 @@ const lugar = (L, p, pais) => classifica(L, p, pais).findIndex(r => r.id === RAN
 const arenaAberta = () => S.lv[FASES.length - 1].s > 0;
 function arenaModal() {
   sfx('click'); const L = LEVELS[ARENA], A = S.arena = juntaArena(S.arena), on = arenaAberta(), hoje = PERIODOS[0][2](Date.now()), sem = A.sk === hoje ? A.spt : 0; cur.lv = ARENA; cur.dif = 1; cur.hero = S.hero; if (!HEROES[cur.hero] || heroiPreso(cur.hero)) cur.hero = 'perseu';
-  modal(`${topo(L.nome, on ? TRAD('Ondas infinitas') : `${TRAD('Vença a fase {0} para lutar por pontos', FASES.length)}`)}
+  if (!on) { // fechada: mostra o que tem lá dentro e quanto falta, sem deixar lutar
+    const n = vencidas(), T = FASES.length, li = (ic, x) => `<li>${im(`ui/i_${ic}.webp`)}<span>${x}</span></li>`;
+    modal(`${topo(L.nome, `${TRAD('Abre quando você vencer a fase {0}', T)}`)}<div class="fase"><figure class="trancada">${im(preview(ARENA), TRAD('A arena vista de cima, com a plateia nas arquibancadas'))}<i>${svg('cadeado')}</i><figcaption>${L.intro}</figcaption></figure>
+      <div class="escolha"><h3>${TRAD('O que espera você lá dentro')}</h3><ul class="promete">${li('onda', TRAD('<b>Ondas infinitas</b>, cada vez mais fortes'))}${li('trofeu', LOJA ? TRAD('Pontos para bater o seu próprio <b>recorde</b>') : TRAD('Pontos que valem lugar no <b>ranking</b> mundial e do seu país'))}${li('moeda', TRAD('Todas as torres e todos os feitiços <b>liberados</b>'))}</ul><h3>${TRAD('O seu caminho até a Arena')}</h3><div class="caminho"><u style="width:${n / T * 100}%"></u><b>${TRAD('{0} de {1} fases vencidas', n, T)}</b></div></div></div>
+      <footer>${LOJA ? '' : `<button class="bt claro" id="bRankA">${TRAD('Ranking')}</button>`}<button class="bt" id="aOk" data-foco>${TRAD('Entendi')}</button></footer>`, 'larga azul'); if (!LOJA) $('bRankA').onclick = () => rankModal('s', '', arenaModal); $('aOk').onclick = () => { sfx('click'); closeModal(); }; return;
+  }
+  modal(`${topo(L.nome, TRAD('Ondas infinitas'))}
     <div class="fase"><figure>${im(preview(ARENA), TRAD('A arena vista de cima, com a plateia nas arquibancadas'))}<figcaption>${L.intro}</figcaption></figure>
     <div class="escolha"><h3>${TRAD('Herói')}</h3><button class="meuheroi" id="bHeroi" style="--cor:${HEROES[cur.hero].cor}">${im(icH(cur.hero))}<span><b>${HEROES[cur.hero].nome}</b>${barras(cur.hero)}</span><em>${TRAD('Trocar')}</em></button>
     <h3>${TRAD('Seus recordes')}</h3><div class="recordes"><div>${im('ui/i_trofeu.webp')}<p><b>${num(inteiro(A.pt))}</b><span>${TRAD('recorde')}</span></p></div><div>${im('ui/i_onda.webp')}<p><b>${inteiro(A.on)}</b><span>${TRAD('onda')}</span></p></div><div>${im('ui/i_tempo.webp')}<p><b>${num(sem)}</b><span>${TRAD('semana')}</span></p></div></div>
     <button class="ficha-j" id="bNome">${A.nome ? `${bandeiraDe(A.pais)}<b>${esc(A.nome)}</b>` : `<b>${TRAD('Escolha seu nome')}</b>`}<em>${A.nome ? TRAD('Editar') : TRAD('Entrar no ranking')}</em></button></div></div>
-    <footer>${LOJA ? '' : `<button class="bt claro" id="bRankA">${TRAD('Ranking')}</button>`}${on ? '' : `<span class="nota">${TRAD('Esta luta não vale ponto.')}</span>`}<button class="bt" id="bVai" data-foco>${on ? TRAD('Lutar') : TRAD('Experimentar')}</button></footer>`, 'larga azul');
-  adianta(FASES.length, cur.hero); $('bHeroi').onclick = () => heroModal(cur.hero, arenaModal); $('bNome').onclick = () => jogadorModal(arenaModal); if (!LOJA) $('bRankA').onclick = () => rankModal('s', '', arenaModal); $('bVai').onclick = () => lutar(!on);
+    <footer>${LOJA ? '' : `<button class="bt claro" id="bRankA">${TRAD('Ranking')}</button>`}<button class="bt" id="bVai" data-foco>${TRAD('Lutar')}</button></footer>`, 'larga azul');
+  adianta(FASES.length, cur.hero); $('bHeroi').onclick = () => heroModal(cur.hero, arenaModal); $('bNome').onclick = () => jogadorModal(arenaModal); if (!LOJA) $('bRankA').onclick = () => rankModal('s', '', arenaModal); $('bVai').onclick = lutar;
 }
-function lutar(teste) { go(async () => { modal.cb = null; closeModal(); cur.lv = ARENA; cur.dif = 1; await start(true); if (teste) { cur.treino = 2; toast(`<b>${TRAD('Experimentando a Arena')}</b><span>${TRAD('Esta luta não conta para os seus recordes.')}</span>`); } }); }
+function lutar() { if (!arenaAberta()) return; go(async () => { modal.cb = null; closeModal(); cur.lv = ARENA; cur.dif = 1; await start(true); }); }
 /* nome e país que aparecem no ranking */
 function jogadorModal(volta) {
   sfx('click'); const A = S.arena = juntaArena(S.arena), P = PAISES.map(c => [c, nomePais(c)]).sort((a, b) => a[1].localeCompare(b[1], LINGUA)); let pais = A.pais || paisDaqui();
@@ -4583,13 +4599,13 @@ async function rankModal(p = 's', pais = '', volta = null) {
 }
 /* fim da luta */
 function fimArena() {
-  const pt = sim.pts, on = sim.wave, teste = cur.treino, novos = teste ? [] : endRun() || [], A = juntaArena(S.arena), dado = (ic, n, t) => `<li>${im(`ui/i_${ic}.webp`)}<div><b>${n}</b><span>${t}</span></div></li>`;
+  const pt = sim.pts, on = sim.wave, novos = endRun() || [], A = juntaArena(S.arena), dado = (ic, n, t) => `<li>${im(`ui/i_${ic}.webp`)}<div><b>${n}</b><span>${t}</span></div></li>`;
   const m = telaFim('venceu', `<i class="raios"></i><img class="quem" src="ui/v_${cur.hero}.webp" alt=""><div class="miolo"><div class="premio um">${im('ui/fim_louros.webp')}${im('ui/i_trofeu.webp')}</div><h2 class="titulo">${im('ui/fim_i.webp')}<span>${num(pt)}<small>${TRAD('pontos')}</small></span></h2>
-    <div class="placa"><p class="nome">${teste ? TRAD('Experiência na Arena') : novos.includes('') ? TRAD('Novo recorde!') : TRAD('Arena dos Campeões')}${novos.includes('') ? '' : `<small>${teste ? TRAD('não vale ponto') : `${TRAD('recorde {0}', num(inteiro(A.pt)))}`}</small>`}</p><ul class="dados">${dado('onda', on, TRAD('ondas'))}${dado('caveira', sim.stats.kills, TRAD('derrotados'))}${dado('tempo', `${Math.floor(sim.time / 60)}:${String(Math.floor(sim.time % 60)).padStart(2, '0')}`, TRAD('de luta'))}</ul><div class="nota" id="aPos">${teste ? `${TRAD('Vença a fase {0} para lutar por pontos.', FASES.length)}` : LOJA ? novos.includes('') ? TRAD('Seu melhor resultado até agora.') : TRAD('Tente passar do seu recorde.') : A.nome ? TRAD('Calculando sua posição…') : TRAD('Escolha um nome para entrar no ranking.')}</div></div>
-    <footer><button class="bt claro" data-a="mapa">${TRAD('Mapa')}</button>${teste || LOJA ? '' : A.nome ? `<button class="bt claro" data-a="rank">${TRAD('Ranking')}</button>` : `<button class="bt claro" data-a="nome">${TRAD('Escolher nome')}</button>`}<button class="bt" data-a="denovo" data-foco>${TRAD('Lutar de novo')}</button></footer></div>`);
+    <div class="placa"><p class="nome">${novos.includes('') ? TRAD('Novo recorde!') : TRAD('Arena dos Campeões')}${novos.includes('') ? '' : `<small>${TRAD('recorde {0}', num(inteiro(A.pt)))}</small>`}</p><ul class="dados">${dado('onda', on, TRAD('ondas'))}${dado('caveira', sim.stats.kills, TRAD('derrotados'))}${dado('tempo', `${Math.floor(sim.time / 60)}:${String(Math.floor(sim.time % 60)).padStart(2, '0')}`, TRAD('de luta'))}</ul><div class="nota" id="aPos">${LOJA ? novos.includes('') ? TRAD('Seu melhor resultado até agora.') : TRAD('Tente passar do seu recorde.') : A.nome ? TRAD('Calculando sua posição…') : TRAD('Escolha um nome para entrar no ranking.')}</div></div>
+    <footer><button class="bt claro" data-a="mapa">${TRAD('Mapa')}</button>${LOJA ? '' : A.nome ? `<button class="bt claro" data-a="rank">${TRAD('Ranking')}</button>` : `<button class="bt claro" data-a="nome">${TRAD('Escolher nome')}</button>`}<button class="bt" data-a="denovo" data-foco>${TRAD('Lutar de novo')}</button></footer></div>`);
   const volta = () => fimArena.tela(); fimArena.tela = () => { cur.treino = 0; go(() => { showMap(); arenaModal(); }); };
-  m.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a; if (a === 'denovo') return lutar(!!teste); if (a === 'mapa') return go(() => { modal.cb = null; closeModal(); showMap(); }); if (a === 'nome') return jogadorModal(() => rankModal('s', '', volta)); rankModal(novos.includes('s') || !novos.length ? 's' : '', '', volta); });
-  if (!LOJA && !teste && A.nome) (async () => { await RANK.envia(); const L = await RANK.lista(), d = $('aPos'); if (!d) return; if (!L || !lugar(L, 's', '')) { d.textContent = TRAD('O ranking não respondeu agora. Seu recorde ficou guardado e será enviado depois.'); return; } const o = p => `${TRAD('{0}º no mundo · {1}º', lugar(L, p, ''), lugar(L, p, A.pais))} ${bandeiraDe(A.pais)}`; d.innerHTML = `<b>${TRAD('Nesta semana:')}</b> ${o('s')}<br><b>${TRAD('De todos os tempos:')}</b> ${o('')}`; })();
+  m.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a; if (a === 'denovo') return lutar(); if (a === 'mapa') return go(() => { modal.cb = null; closeModal(); showMap(); }); if (a === 'nome') return jogadorModal(() => rankModal('s', '', volta)); rankModal(novos.includes('s') || !novos.length ? 's' : '', '', volta); });
+  if (!LOJA && A.nome) (async () => { await RANK.envia(); const L = await RANK.lista(), d = $('aPos'); if (!d) return; if (!L || !lugar(L, 's', '')) { d.textContent = TRAD('O ranking não respondeu agora. Seu recorde ficou guardado e será enviado depois.'); return; } const o = p => `${TRAD('{0}º no mundo · {1}º', lugar(L, p, ''), lugar(L, p, A.pais))} ${bandeiraDe(A.pais)}`; d.innerHTML = `<b>${TRAD('Nesta semana:')}</b> ${o('s')}<br><b>${TRAD('De todos os tempos:')}</b> ${o('')}`; })();
 }
 </script>
 <script>
@@ -4713,8 +4729,8 @@ function aulaMostra() {
   a.querySelector('.veuA').setAttribute('d', `M0 0H${V.w}V${V.h}H0z` + aros); a.querySelector('.aroA').setAttribute('d', aros);
   a.querySelector('.rotaA').setAttribute('d', p.rota ? sim.paths.map(P => P.pts.filter((q, i) => i * P.step >= P.ini && i * P.step <= P.fim && i % 5 === 0).map((q, i) => { const [x, y] = w2s(q.x, q.y); return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; }).join('')).join('') : '');
   // o balão fica ao lado do alvo, no lado que tiver espaço, e a seta sai dele
-  const q = F[0], b = a.querySelector('.falaA'), bw = b.offsetWidth, bh = b.offsetHeight, S_ = 66, m = 10, sl = Math.max(0, $('placar').offsetLeft - 10), cx = v => clamp(v, m + sl, V.w - bw - m - sl), cy = v => clamp(v, m, V.h - bh - m);
-  const L = [['c', cx(q.x - bw / 2), q.y - q.h / 2 - S_ - bh, 0], ['b', cx(q.x - bw / 2), q.y + q.h / 2 + S_, 180], ['e', q.x - q.w / 2 - S_ - bw, cy(q.y - bh / 2), -90], ['d', q.x + q.w / 2 + S_, cy(q.y - bh / 2), 90]].map(([k, x, y, g]) => { const cabe = x >= m + sl - 1 && x + bw <= V.w - m - sl + 1 && y >= m - 1 && y + bh <= V.h - m + 1; let n = cabe ? 1000 : 0; for (const o of F.slice(1)) if (x < o.x + o.w / 2 + 6 && x + bw > o.x - o.w / 2 - 6 && y < o.y + o.h / 2 + 6 && y + bh > o.y - o.h / 2 - 6) n -= 60; n -= Math.hypot(x + bw / 2 - V.w / 2, y + bh / 2 - V.h / 2) * .1; if (V.h > 520 && (k === 'c' || k === 'b')) n += 40; return { k, x, y, g, n }; }).sort((u, v) => v.n - u.n)[0];
+  const q = F[0], b = a.querySelector('.falaA'), bw = b.offsetWidth, bh = b.offsetHeight, S_ = 66, m = 10, sl = SEG.l, sr = SEG.r, cx = v => clamp(v, m + sl, V.w - bw - m - sr), cy = v => clamp(v, m, V.h - bh - m);
+  const L = [['c', cx(q.x - bw / 2), q.y - q.h / 2 - S_ - bh, 0], ['b', cx(q.x - bw / 2), q.y + q.h / 2 + S_, 180], ['e', q.x - q.w / 2 - S_ - bw, cy(q.y - bh / 2), -90], ['d', q.x + q.w / 2 + S_, cy(q.y - bh / 2), 90]].map(([k, x, y, g]) => { const cabe = x >= m + sl - 1 && x + bw <= V.w - m - sr + 1 && y >= m - 1 && y + bh <= V.h - m + 1; let n = cabe ? 1000 : 0; for (const o of F.slice(1)) if (x < o.x + o.w / 2 + 6 && x + bw > o.x - o.w / 2 - 6 && y < o.y + o.h / 2 + 6 && y + bh > o.y - o.h / 2 - 6) n -= 60; n -= Math.hypot(x + bw / 2 - V.w / 2, y + bh / 2 - V.h / 2) * .1; if (V.h > 520 && (k === 'c' || k === 'b')) n += 40; return { k, x, y, g, n }; }).sort((u, v) => v.n - u.n)[0];
   b.style.transform = `translate(${Math.round(cx(L.x))}px,${Math.round(cy(L.y))}px)`; const d = { c: [0, -1], b: [0, 1], e: [-1, 0], d: [1, 0] }[L.k], s = a.querySelector('.setaA'); s.style.transform = `translate(${q.x + d[0] * (q.w / 2 + 34)}px,${q.y + d[1] * (q.h / 2 + 34)}px) rotate(${L.g}deg)`;
 }
 /* toque na tela escura: só vale em cima do alvo */
@@ -4911,10 +4927,10 @@ function levelModal(i) {
     <div class="escolha"><h3>${TRAD('Herói')}</h3><button class="meuheroi" id="bHeroi" style="--cor:${HEROES[cur.hero].cor}">${im(icH(cur.hero))}<span><b>${HEROES[cur.hero].nome}</b>${barras(cur.hero)}</span><em>${TRAD('Trocar')}</em></button>
     <h3>${TRAD('Dificuldade')}</h3><div class="seg" id="difs">${DIFS.map(d => `<button data-d="${d.id}" class="${d.id === cur.dif ? 'on' : ''}"><span>${[1, 2, 3].map(n => im(icEst(porDif(v)[d.id] >= n ? d.id + 1 : 0))).join('')}</span>${d.nome}</button>`).join('')}</div><p class="nota" id="difTxt">${DIFS[cur.dif].desc}</p>
     <h3>${TRAD('Inimigos desta fase')}</h3><div class="bichos">${foes.map(t => im(icF((PELES[L.tema] || {})[t] || t), FOES[t].nome)).join('')}</div>${!v.s && novidades(i + 1).length ? faixaNov(TRAD('Vencendo, você libera'), novidades(i + 1), 'claro') : ''}</div></div>
-    <footer>${v.s ? `<button class="bt claro" id="bInf">${TRAD('Modo infinito{0}', v.e ? ` ${TRAD('· recorde {0}', v.e)}` : '')}</button>` : `<span class="nota">${TRAD('Vença a fase para liberar o modo infinito.')}</span>`}<span class="rubiFase" id="rubiF"></span><button class="bt" id="bVai" data-foco>${TRAD('Jogar')}</button></footer>`, 'larga azul'), rubiF = () => { const n = porDif(v)[cur.dif] ? 0 : RUBI_DIF[cur.dif]; $('rubiF').innerHTML = n ? `<span>${TRAD('Primeira vitória no {0}:', DIFS[cur.dif].nome)}</span> <b>+${n}</b>${im(icR)}` : ''; }; rubiF();
+    <footer><span class="rubiFase" id="rubiF"></span><button class="bt" id="bVai" data-foco>${TRAD('Jogar')}</button></footer>`, 'larga azul'), rubiF = () => { const n = porDif(v)[cur.dif] ? 0 : RUBI_DIF[cur.dif]; $('rubiF').innerHTML = n ? `<span>${TRAD('Primeira vitória no {0}:', DIFS[cur.dif].nome)}</span> <b>+${n}</b>${im(icR)}` : ''; }; rubiF();
   $('bHeroi').onclick = () => heroModal(cur.hero, () => levelModal(i));
   m.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { sfx('click'); cur.dif = S.opt.dif = +b.dataset.d; save(); m.querySelectorAll('[data-d]').forEach(q => q.classList.toggle('on', q === b)); $('difTxt').textContent = DIFS[cur.dif].desc; rubiF(); });
-  adianta(i, cur.hero); $('bVai').onclick = () => go(() => { closeModal(); cur.aula = 0; start(false); }); if ($('bInf')) $('bInf').onclick = () => go(() => { closeModal(); start(true); });
+  adianta(i, cur.hero); $('bVai').onclick = () => go(() => { closeModal(); cur.aula = 0; start(false); });
 }
 /* barras de habilidade: cinco quadrados, preenchidos até o nível do herói */
 const barras = k => `<span class="habs">${habilidades(k).map(([n, v, i]) => `<span class="habi" role="img" aria-label="${TRAD('{0}: {1} de 5', n, v)}"><i>${im(`ui/a_${ATRIB[i]}.webp`)}</i><b>${n}</b><u>${[1, 2, 3, 4, 5].map(q => `<s class="${q <= v ? 'on' : ''}"></s>`).join('')}</u></span>`).join('')}</span>`;
@@ -5000,7 +5016,7 @@ function almanac(tab = 'torres') {
 function helpModal() { sfx('click'); modal(`${topo(TRAD('Como se joga'))}<ol class="ajuda"><li><b>${TRAD('Construa torres')}</b> ${TRAD('nos terrenos com a placa de martelo: escolha a torre e confirme no ✓ verde. Você ganha moedas ao derrotar inimigos e a cada nova onda.')}</li><li><b>${TRAD('Bloqueie a estrada.')}</b> ${TRAD('Os soldados do quartel param os inimigos terrestres enquanto as outras torres atacam. Use o botão Mover para mudar a posição deles.')}</li><li><b>${TRAD('Cuide do herói.')}</b> ${TRAD('Os inimigos também batem nele: de perto, em rasantes, com magia, e os chefes miram o chão onde ele está. Tire-o da luta para recuperar vida. Se cair, ele volta depois de alguns segundos.')}</li><li><b>${TRAD('Escolha o tipo de dano.')}</b> ${TRAD('Inimigos com armadura resistem a dano físico: use torres mágicas. Voadores só são atingidos por torres que acertam o ar.')}</li><li><b>${TRAD('Vença fases para liberar novidades.')}</b> ${TRAD('Você começa com arqueiros e soldados. Cada vitória traz torres, feitiços ou heróis novos.')}</li><li><b>${TRAD('Especialize.')}</b> ${TRAD('A partir da fase {0}, uma torre de nível 3 pode ganhar uma especialização com duas habilidades. Na fase {1} aparece a segunda opção.', LIB_ESP[0] + 1, LIB_ESP[1] + 1)}</li><li><b>${TRAD('Use os itens da Loja.')}</b> ${TRAD('A primeira vitória de cada fase em cada dificuldade dá rubis. Com eles você compra gelo, vidas, moedas e outras ajudas, e usa até {0} por fase tocando na arca.', MAX_ITENS)}</li><li><b>${TRAD('Melhore com o brilho das estrelas.')}</b> ${TRAD('Bronze vale {0}, prata {1}, ouro {2} e esmeralda {3}: quanto mais difícil a vitória, menos estrelas cada melhoria pede.', BRILHO[1], BRILHO[2], BRILHO[3], BRILHO[4])}</li><li><b>${TRAD('Antecipe a onda')}</b> ${TRAD('para ganhar moedas extras e acelerar a recarga dos feitiços.')}</li></ol><table class="teclas"><tbody>${[...[[TRAD('1 a 5'), TRAD('construir a torre no terreno selecionado')], ['Q W E', TRAD('feitiços')], ['R', TRAD('habilidade especial do herói')], ['H', TRAD('selecionar o herói')], ['I', TRAD('itens da Loja')], ['N', TRAD('antecipar a onda')], ['F', TRAD('velocidade')]], ...(STEAM ? [['F11', TRAD('tela cheia ou janela')]] : LOJA ? [] : [['M', TRAD('chamar um inimigo para testar')], ['B', TRAD('repetir o último inimigo chamado')]]), [TRAD('Espaço'), TRAD('pausa')], [TRAD('Roda ou pinça'), TRAD('zoom; arraste para mover o mapa')]].map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</tbody></table>${sim ? '' : `<footer><button class="bt claro" id="bEstr2">${TRAD('Como funcionam as estrelas')}</button><button class="bt" id="bAula">${TRAD('Ver o tutorial')}</button></footer>`}`, 'verde', sim ? () => pauseModal() : null); if ($('bAula')) { $('bAula').onclick = reverAula; $('bEstr2').onclick = () => estrelasModal(helpModal); } }
 function pauseModal() {
   if (!sim || sim.over) return; paused = true; cancel(); const m = modal(`${topo(TRAD('Pausa'), LEVELS[cur.lv].nome + (sim.L.arena ? '' : ' · ' + DIFS[cur.dif].nome))}<div class="pilha"><button class="bt" data-a="vai" data-foco>${TRAD('Continuar')}</button><div class="par"><button class="bt claro" data-a="som">${TRAD('Efeitos: {0}', S.opt.som ? TRAD('ligados') : TRAD('mudos'))}</button><button class="bt claro" data-a="mus">${TRAD('Música: {0}', S.opt.mus ? TRAD('ligada') : TRAD('muda'))}</button></div><div class="par">${temTela() ? `<button class="bt claro" data-a="tela">${TRAD('Tela cheia')}</button>` : ''}<button class="bt claro" data-a="ajuda">${TRAD('Como se joga')}</button></div><div class="par"><button class="bt claro" data-a="denovo">${TRAD('Recomeçar')}</button><button class="bt claro" data-a="sai">${sim.L.arena ? TRAD('Sair da Arena') : TRAD('Sair da fase')}</button></div></div>`, 'verde', () => { paused = false; hud(true); });
-  m.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx('click'); const a = b.dataset.a; if (a === 'vai') closeModal(); if (a === 'som') { S.opt.som = AU.som = S.opt.som ? 0 : 1; save(); b.textContent = `${TRAD('Efeitos: {0}', S.opt.som ? TRAD('ligados') : TRAD('mudos'))}`; } if (a === 'mus') { S.opt.mus = AU.mus = S.opt.mus ? 0 : 1; setVol(); save(); b.textContent = `${TRAD('Música: {0}', S.opt.mus ? TRAD('ligada') : TRAD('muda'))}`; } if (a === 'ajuda') helpModal(); if (a === 'tela') document.querySelector('.bTela').onclick(); if (a === 'denovo') { if (sim.L.arena) { const t = cur.treino === 2; endRun(); lutar(t); } else go(() => { modal.cb = null; closeModal(); start(cur.end); }); } if (a === 'sai') go(() => { modal.cb = null; closeModal(); endRun(); showMap(); }); });
+  m.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { sfx('click'); const a = b.dataset.a; if (a === 'vai') closeModal(); if (a === 'som') { S.opt.som = AU.som = S.opt.som ? 0 : 1; save(); b.textContent = `${TRAD('Efeitos: {0}', S.opt.som ? TRAD('ligados') : TRAD('mudos'))}`; } if (a === 'mus') { S.opt.mus = AU.mus = S.opt.mus ? 0 : 1; setVol(); save(); b.textContent = `${TRAD('Música: {0}', S.opt.mus ? TRAD('ligada') : TRAD('muda'))}`; } if (a === 'ajuda') helpModal(); if (a === 'tela') document.querySelector('.bTela').onclick(); if (a === 'denovo') { if (sim.L.arena) { endRun(); lutar(); } else go(() => { modal.cb = null; closeModal(); start(cur.end); }); } if (a === 'sai') go(() => { modal.cb = null; closeModal(); endRun(); showMap(); }); });
 }
 /* iPhone: o caminho até a tela cheia, em três passos */
 function passosTela() {
@@ -5046,7 +5062,7 @@ async function chamaMob() {
   b.innerHTML = im(icM(MOB.t)) + `<i>+${MOB.n}</i>`; b.setAttribute('aria-label', `${TRAD('Chamar mais: {0}', mobN(MOB.t))}`); b.classList.add('on'); if (!L.length) return toast(`<b>${TRAD('Limite de inimigos')}</b><span>${TRAD('espere alguns caírem')}</span>`);
   if (V.z > V.fit * 1.1) { V.x = L[0].x; V.y = L[0].y; clampCam(); } if (FOES[t].boss) { sfx('trombeta'); faixa(mobN(MOB.t), 'chefe'); } else sfx('click'); hud(true);
 }
-function endRun() { if (sim && sim.L.arena && !cur.treino) { S.kills += sim.stats.kills; if (S.kills >= 1000) feito('mil'); const n = anotaArena(sim.pts, sim.wave, cur.hero); cur.treino = 3; RANK.envia(); return n; } if (sim && !cur.treino) { S.kills += sim.stats.kills; if (S.kills >= 1000) feito('mil'); if (cur.end) S.lv[cur.lv].e = Math.max(S.lv[cur.lv].e, sim.wave); save(); } }
+function endRun() { if (sim && sim.L.arena && !cur.treino) { S.kills += sim.stats.kills; if (S.kills >= 1000) feito('mil'); const n = anotaArena(sim.pts, sim.wave, cur.hero); cur.treino = 3; RANK.envia(); return n; } if (sim && !cur.treino) { S.kills += sim.stats.kills; if (S.kills >= 1000) feito('mil'); save(); } }
 /* conselho de acordo com o inimigo que mais passou */
 function conselho(k) {
   const F = FOES[k], tem = t => libTorre(t, cur.lv);
@@ -5064,19 +5080,19 @@ function fimTreino() {
 function endModal(win) {
   if (sim.L.arena) return fimArena();
   if (cur.treino) return fimTreino();
-  const L = LEVELS[cur.lv], inf = cur.end, st = sim.lives >= 18 ? 3 : sim.lives >= 9 ? 2 : 1, antes = done(), bri0 = seeds(), rub0 = rubis(), ninguem = !Object.keys(sim.stats.fugiu || {}).length;
+  const L = LEVELS[cur.lv], st = sim.lives >= 18 ? 3 : sim.lives >= 9 ? 2 : 1, antes = done(), bri0 = seeds(), rub0 = rubis(), ninguem = !Object.keys(sim.stats.fugiu || {}).length;
   endRun(); if (win) { const v = S.lv[cur.lv]; v.d = porDif(v); v.d[cur.dif] = Math.max(v.d[cur.dif], st); v.s = Math.max(v.s, st); if (cur.dif > 1) { v.b = Math.max(v.b, cur.dif - 1); feito('dificil'); if (cur.dif > 2) feito('muitodificil'); } if (cur.lv === 0) feito('primeira'); if (sim.lives === 20 && ninguem) feito('intacta'); if (vencidas() >= 12) feito('metade'); if (S.lv.reduce((a, l) => a + l.s, 0) >= 50) feito('constelacao'); save(); } const nxt = win && cur.lv < FASES.length - 1, ganhos = win && done() > antes ? novidades(done()) : [];
   for (const n of ganhos) if (n.h) new Image().src = cartazDe(n.h);
   const dRub = rubis() - rub0, dBri = seeds() - bri0, premios = (dRub > 0 ? `<span>${im(icR)}<b>+${dRub}</b> ${dRub > 1 ? TRAD('rubis') : TRAD('rubi')}</span>` : '') + (dBri > 0 ? `<span>${im(icB)}<b>+${dBri}</b> ${TRAD('de brilho')}</span>` : '');
-  const dado = (ic, n, m, t) => `<li>${im(`ui/i_${ic}.webp`)}<div><b>${n}${m ? `<small>${m}</small>` : ''}</b><span>${t}</span></div></li>`, tempo = `${Math.floor(sim.time / 60)}:${String(Math.floor(sim.time % 60)).padStart(2, '0')}`, passou = Object.entries(sim.stats.fugiu || {}).sort((a, b) => b[1] - a[1]), tit = win ? TRAD('Vitória') : inf ? `${TRAD('Onda {0}', sim.wave)}` : TRAD('Derrota');
-  const topo = win ? `<div class="premio">${im('ui/fim_louros.webp')}${[1, 2, 3].map(n => `<span class="${n <= st ? 'on' : ''}" style="animation-delay:${.3 + n * .3}s">${im(icEst(n <= st ? cur.dif + 1 : 0))}</span>`).join('')}</div>` : inf ? `<div class="premio um">${im('ui/fim_louros.webp')}${im('ui/i_onda.webp')}</div>` : `<div class="partido">${im('ui/fim_escudo.webp')}</div>`;
-  const nota = win && cur.lv === FASES.length - 1 ? TRAD('O Olimpo está a salvo. Você venceu todas as fases!') : win ? st < 3 ? `${TRAD('Termine com {0} vidas para ganhar {1} estrelas.', st === 2 ? 18 : 9, st + 1)}` : sim.lives === 20 && ninguem ? TRAD('Defesa perfeita: ninguém passou!') : TRAD('Pontuação máxima!') : inf ? `${TRAD('Seu recorde nesta fase: onda {0}.', S.lv[cur.lv].e)}` : '';
-  const m = telaFim(win || inf ? 'venceu' : 'perdeu', `${win || inf ? '<i class="raios"></i>' + (calm ? '' : '<i class="folhas">' + Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37 + 9) % 100}%;animation-delay:${-(i * .83 % 6)}s;animation-duration:${5 + i % 4}s"></i>`).join('') + '</i>') : ''}
-   <img class="quem" src="ui/${win || inf ? 'v_' + cur.hero : 'fim_monstros'}.webp" alt="">
-   <div class="miolo">${topo}<h2 class="titulo">${im(`ui/fim_${win ? 'v' + SUF : inf ? 'i' : 'd' + SUF}.webp`)}<span class="${inf ? '' : 'sr'}">${tit}</span></h2>
-    <div class="placa"><p class="nome">${L.nome}<small>${DIFS[cur.dif].nome}</small></p><ul class="dados">${win ? dado('vida', sim.lives, '/20', TRAD('vidas')) : dado('onda', sim.wave, inf ? '' : '/' + sim.nWaves, inf ? TRAD('ondas') : TRAD('onda'))}${dado('caveira', sim.stats.kills, '', TRAD('derrotados'))}${dado('tempo', tempo, '', TRAD('de batalha'))}</ul>
-     ${!win && !inf && passou.length ? `<div class="passou"><b>${TRAD('Quem mais passou')}</b>${passou.slice(0, 3).map(([k, n]) => `<span title="${FOES[k].nome}">${im(icF(PELE[k] || k))}<i>×${n}</i></span>`).join('')}</div>` : ''}${premios ? `<div class="premios">${premios}</div>` : ''}${nota ? `<p class="nota">${nota}</p>` : `<p class="nota">${conselho(passou[0]?.[0])}</p>`}</div>
-    <footer><button class="bt ${win && !nxt ? '' : 'claro'}" data-a="mapa" ${win && !nxt ? 'data-foco' : ''}>${TRAD('Mapa')}</button><button class="bt ${win ? 'claro' : ''}" data-a="denovo" ${win ? '' : 'data-foco'}>${win || inf ? TRAD('Jogar de novo') : TRAD('Tentar de novo')}</button>${nxt ? `<button class="bt grande" data-a="prox" data-foco>${TRAD('Próxima fase')}</button>` : ''}</footer></div>`);
+  const dado = (ic, n, m, t) => `<li>${im(`ui/i_${ic}.webp`)}<div><b>${n}${m ? `<small>${m}</small>` : ''}</b><span>${t}</span></div></li>`, tempo = `${Math.floor(sim.time / 60)}:${String(Math.floor(sim.time % 60)).padStart(2, '0')}`, passou = Object.entries(sim.stats.fugiu || {}).sort((a, b) => b[1] - a[1]), tit = win ? TRAD('Vitória') : TRAD('Derrota');
+  const topo = win ? `<div class="premio">${im('ui/fim_louros.webp')}${[1, 2, 3].map(n => `<span class="${n <= st ? 'on' : ''}" style="animation-delay:${.3 + n * .3}s">${im(icEst(n <= st ? cur.dif + 1 : 0))}</span>`).join('')}</div>` : `<div class="partido">${im('ui/fim_escudo.webp')}</div>`;
+  const nota = win && cur.lv === FASES.length - 1 ? TRAD('O Olimpo está a salvo. Você venceu todas as fases!') : win ? st < 3 ? `${TRAD('Termine com {0} vidas para ganhar {1} estrelas.', st === 2 ? 18 : 9, st + 1)}` : sim.lives === 20 && ninguem ? TRAD('Defesa perfeita: ninguém passou!') : TRAD('Pontuação máxima!') : '';
+  const m = telaFim(win ? 'venceu' : 'perdeu', `${win ? '<i class="raios"></i>' + (calm ? '' : '<i class="folhas">' + Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37 + 9) % 100}%;animation-delay:${-(i * .83 % 6)}s;animation-duration:${5 + i % 4}s"></i>`).join('') + '</i>') : ''}
+   <img class="quem" src="ui/${win ? 'v_' + cur.hero : 'fim_monstros'}.webp" alt="">
+   <div class="miolo">${topo}<h2 class="titulo">${im(`ui/fim_${win ? 'v' + SUF : 'd' + SUF}.webp`)}<span class="sr">${tit}</span></h2>
+    <div class="placa"><p class="nome">${L.nome}<small>${DIFS[cur.dif].nome}</small></p><ul class="dados">${win ? dado('vida', sim.lives, '/20', TRAD('vidas')) : dado('onda', sim.wave, '/' + sim.nWaves, 'onda')}${dado('caveira', sim.stats.kills, '', TRAD('derrotados'))}${dado('tempo', tempo, '', TRAD('de batalha'))}</ul>
+     ${!win && passou.length ? `<div class="passou"><b>${TRAD('Quem mais passou')}</b>${passou.slice(0, 3).map(([k, n]) => `<span title="${FOES[k].nome}">${im(icF(PELE[k] || k))}<i>×${n}</i></span>`).join('')}</div>` : ''}${premios ? `<div class="premios">${premios}</div>` : ''}${nota ? `<p class="nota">${nota}</p>` : `<p class="nota">${conselho(passou[0]?.[0])}</p>`}</div>
+    <footer><button class="bt ${win && !nxt ? '' : 'claro'}" data-a="mapa" ${win && !nxt ? 'data-foco' : ''}>${TRAD('Mapa')}</button><button class="bt ${win ? 'claro' : ''}" data-a="denovo" ${win ? '' : 'data-foco'}>${win ? TRAD('Jogar de novo') : TRAD('Tentar de novo')}</button>${nxt ? `<button class="bt grande" data-a="prox" data-foco>${TRAD('Próxima fase')}</button>` : ''}</footer></div>`);
   if (win) for (let n = 1; n <= st; n++) setTimeout(() => sfx('estrela'), 300 + n * 300); m.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a, vai = () => go(() => { modal.cb = null; closeModal(); if (a === 'denovo') start(cur.end); else { showMap(); if (a === 'prox' && !AULA) levelModal(cur.lv + 1); } }); if (ganhos.length) { sfx('click'); mostraNovidades(ganhos.splice(0), vai); } else vai(); });
 }
 const preFim = () => ['v_' + cur.hero, 'fim_v' + SUF, 'fim_d' + SUF, 'fim_louros', 'fim_escudo', 'fim_monstros', 'i_caveira', 'i_tempo', 'i_onda', 'fim_i', 'i_trofeu'].forEach(n => { new Image().src = `ui/${n}.webp`; });
@@ -5129,7 +5145,7 @@ function hud(force) {
 }
 function uiEvents(E) {
   for (const e of E) {
-    if (e.t === 'wave') { sfx('trombeta'); if (sim.endless || sim.L.arena) traz(tiposDaOnda(sim.next)).then(() => sim?.L.arena && traz(tiposDaOnda(ondaArena(sim.wave + 1, sim.sem)))); if (e.bonus) toast(`<b>${TRAD('+{0} moedas', e.bonus)}</b><span>${TRAD('por antecipar a onda')}</span>`); faixa(e.boss ? TRAD('Chefe chegando!') : e.n === sim.nWaves ? TRAD('Última onda!') : `${TRAD('Onda {0}', e.n)}`, e.boss ? 'chefe' : ''); if (sim.stats.early >= 5) feito('pressa'); if (sim.endless && e.n >= 20 && cur.treino !== 2) feito('resistencia'); if (sim.L.arena && cur.treino !== 2) { if (e.n >= 10) feito('gladiador'); if (e.n >= 25) feito('campeao'); } if (sim.L.arena && e.n === 1) sfx('plateia'); }
+    if (e.t === 'wave') { sfx('trombeta'); if (sim.endless || sim.L.arena) traz(tiposDaOnda(sim.next)).then(() => sim?.L.arena && traz(tiposDaOnda(ondaArena(sim.wave + 1, sim.sem)))); if (e.bonus) toast(`<b>${TRAD('+{0} moedas', e.bonus)}</b><span>${TRAD('por antecipar a onda')}</span>`); faixa(e.boss ? TRAD('Chefe chegando!') : e.n === sim.nWaves ? TRAD('Última onda!') : `${TRAD('Onda {0}', e.n)}`, e.boss ? 'chefe' : ''); if (sim.stats.early >= 5) feito('pressa'); if (sim.L.arena) { if (e.n >= 10) feito('gladiador'); if (e.n >= 18) feito('resistencia'); if (e.n >= 25) feito('campeao'); } if (sim.L.arena && e.n === 1) sfx('plateia'); }
     else if (e.t === 'new') { if (!S.seen[e.foe]) { S.seen[e.foe] = 1; save(); const b = $('novo'); b.innerHTML = `${im(icF(PELE[e.foe] || e.foe))}<span>${TRAD('Novo inimigo')}<b>${FOES[e.foe].nome}</b></span>`; b.className = 'on'; b.onclick = () => { b.className = ''; foeModal(e.foe); }; clearTimeout(uiEvents.t); uiEvents.t = setTimeout(() => b.className = '', 12000); } }
     else if (e.t === 'die') { if (FOES[e.foe].boss && !e.extra) feito(e.foe); }
     else if (e.t === 'altar' && !S.altar) toast(`<b>${TRAD('O altar de Zeus está pronto')}</b><span>${TRAD('Toque nele para lançar a tempestade.')}</span>`);
@@ -5160,7 +5176,7 @@ function petals(list, x, y) {
     b.direto = () => usa(true); b.onpointerenter = e => { if (e.pointerType === 'mouse') olha(); }; b.onfocus = () => { if (!touch) olha(); }; b.onclick = () => { if (touch && performance.now() - aberto < 260) return; usa(); };
   });
 }
-function posRadial() { if (!R0) return; const [x, y] = w2s(R0.x, R0.y - 14), m = $('menu'), r = 92; m.style.transform = `translate(${clamp(x, r + 26, V.w - r - 26)}px,${clamp(y, r + 66, V.h - r - 84)}px)`; }
+function posRadial() { if (!R0) return; const [x, y] = w2s(R0.x, R0.y - 14), m = $('menu'), r = 92; m.style.transform = `translate(${clamp(x, r + 26 + SEG.l, V.w - r - 26 - SEG.r)}px,${clamp(y, r + 66, V.h - r - 84)}px)`; }
 const fechaDica = () => { $('dica').className = ''; };
 function openBuild(s) {
   cancel(); sel.spot = s; sfx('click'); petals(TKEYS.map((k, i) => { const T = TOWERS[k], D = T.lv[0], c = sim.cost(k, D.c); if (!libTorre(k, sim.lib)) return { a: -90 + i * 72, cls: 'preso', ic: im(icT(k)) + svg('cadeado'), lab: `${TRAD('Fase {0}', T.libera + 1)}`, dis: 1, t: T.nome, d: `${T.desc} ${aPartir(T.libera)}`, cor: T.cor }; return { k, a: -90 + i * 72, ic: im(icT(k)), c, t: T.nome, d: T.desc, cor: T.cor, s: statT(k, D), ring: { x: s.x, y: s.y, r: D.r, c: T.cor }, go: () => { sim.build(s, k); closeRadial(); } }; }), s.x, s.y); if (!touch) ficha({ t: TRAD('Construir torre'), d: TRAD('Escolha uma torre. Você também pode usar as teclas 1 a 5.'), c: '#f7ecd2' });
@@ -5205,7 +5221,7 @@ function orienta() {
 }
 if (WEB?.icone) { for (const t of [60, 400, 1500]) setTimeout(() => dispatchEvent(new Event('resize')), t); addEventListener('scroll', () => { if (scrollY || scrollX) scrollTo(0, 0); }); }
 const ponto = e => { if (deitado) return [e.clientY, innerWidth - e.clientX]; const r = cvs.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-const PT = new Map(); let drag = null; addEventListener('resize', orienta); screen.orientation?.addEventListener?.('change', orienta);
+const PT = new Map(); let drag = null; addEventListener('resize', orienta); screen.orientation?.addEventListener?.('change', orienta); for (const [o, e] of [[screen.orientation, 'change'], [window, 'orientationchange']]) o?.addEventListener?.(e, () => setTimeout(() => { quadro = -1; resize(false); }, 260)); // virou para o outro lado: a câmera do iPhone mudou de lugar
 cvs.addEventListener('pointerdown', e => { auInit(); touch = e.pointerType !== 'mouse'; const [X, Y] = ponto(e); PT.set(e.pointerId, [X, Y]); try { cvs.setPointerCapture(e.pointerId); } catch (_) {} if (PT.size === 1) drag = { x: X, y: Y, cx: V.x, cy: V.y, pan: MAPA?.pan || 0, panY: MAPA?.panY || 0, mv: false }; else if (PT.size === 2) { const [a, b] = [...PT.values()]; drag = { pinch: dist(...a, ...b), z: V.z, mv: true }; } });
 cvs.addEventListener('pointermove', e => {
   const [x, y] = ponto(e); if (PT.has(e.pointerId)) PT.set(e.pointerId, [x, y]);
