@@ -107,6 +107,9 @@ body[data-tela=capa] #capa,body[data-tela=mapa] #mapa,body[data-tela=jogo] #jogo
 @container app (max-height:470px){.falaA{font-size:16px;gap:10px;padding:9px 12px 7px 10px;width:min(330px,42cqw)}.falaA>span{width:46px;height:46px}.falaA .bt{font-size:17px}}
 /* explicação das estrelas */
 .expl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 22px}.expl h3{margin:0 0 7px}.expl ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.expl li{display:flex;align-items:center;gap:10px;font-weight:700;line-height:1.15}.expl li span{flex:none;display:flex}.expl li img{width:32px;height:32px;margin-right:-4px}.metais{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metais article{display:grid;justify-items:center;padding:8px 4px 9px;background:#faf1da;border:2.5px solid #b39464;border-radius:11px;text-align:center}.metais article>img{width:54px;height:54px}.metais b{font:400 19px/1.1 Titulo,Impact,sans-serif;color:#3a2217;text-transform:capitalize}.metais span{font-size:15px;line-height:1.15}.metais em{display:flex;align-items:center;gap:2px;margin-top:5px;padding:0 10px 1px 5px;border-radius:9px;background:#2b1a14;color:#ffe08a;font:400 20px/27px Titulo,Impact,sans-serif}.metais em img{width:23px;height:23px}.expl p{margin:0;display:flex;align-items:center;gap:10px;line-height:1.25}.expl p img{flex:none;width:36px;height:36px}
+.zerar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 26px;align-items:center}.zerar p{margin:0 0 9px;line-height:1.28}.zerar .pede{font-weight:700;margin-bottom:4px}.pin{display:inline-block;font:400 40px/1 Titulo,Impact,sans-serif;letter-spacing:.22em;padding:7px 8px 10px 20px;border-radius:11px;background:#2b1a14;color:#ffd564;box-shadow:inset 0 0 0 2px #a07a45}.casas{display:flex;gap:8px;margin-top:11px}.casas i{width:46px;height:50px;border-radius:10px;background:#faf1da;border:2.5px solid #b39464;display:grid;place-items:center;font:400 30px/1 Titulo,Impact,sans-serif;font-style:normal;color:#3a2217}.casas.certo i{background:#cfeaa6;border-color:#4f9a3a}.casas.errado i{background:#f6c3b2;border-color:#b8382a}.casas.errado{animation:nega2 .4s}@keyframes nega2{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.teclado{display:grid;grid-template-columns:repeat(3,62px);gap:8px}.teclado button{height:54px;border-radius:11px;background:#faf1da;border:2.5px solid #b39464;box-shadow:0 3px 0 #b39464;font:400 27px/1 Titulo,Impact,sans-serif;color:#3a2217;display:grid;place-items:center;padding:0;touch-action:manipulation}.teclado button:hover{background:#fff8e6}.teclado button:active{transform:translateY(3px);box-shadow:none}.teclado svg{width:24px;height:24px}
+@container app (max-height:520px){.zerar{font-size:15.500px;gap:6px 20px}.zerar p{margin-bottom:5px;line-height:1.2}.pin{font-size:29px;padding:4px 6px 7px 16px}.casas{margin-top:7px}.casas i{width:38px;height:38px;font-size:24px}.teclado{grid-template-columns:repeat(3,56px);gap:6px}.teclado button{height:43px;font-size:23px}}@container app (max-width:560px) and (min-height:521px){.zerar{grid-template-columns:minmax(0,1fr);justify-items:center}}
 .duvida{align-self:center;width:44px;height:48px;border-radius:12px;background:#2b1a14;box-shadow:inset 0 0 0 2px #c08a2c;color:#ffe08a;font:400 25px/1 Titulo,Impact,sans-serif;flex:none;padding:0 0 2px}.duvida:hover{filter:brightness(1.3)}
 @container app (max-width:760px) and (min-height:521px){.expl{grid-template-columns:minmax(0,1fr)}}@container app (max-height:520px){.expl{gap:7px 16px;font-size:15.500px}.expl h3{margin-bottom:4px}.expl li img{width:26px;height:26px}.expl ul{gap:4px}.metais article{padding:4px 2px 5px}.metais article>img{width:38px;height:38px}.metais b{font-size:16px}.metais span{font-size:13px}.metais em{font-size:16px;line-height:21px;margin-top:3px}.metais em img{width:18px;height:18px}.expl p img{width:28px;height:28px}.duvida{width:36px;height:36px;font-size:20px;border-radius:9px}}
 /* herói novo: o cadeado se rompe no meio da tela */
@@ -957,16 +960,13 @@ const TEXTOS = {
 "Sair da fase": ["Leave the stage","Salir de la fase","离开关卡"],
 "Opções": ["Options","Opciones","选项"],
 "Privacidade": ["Privacy","Privacidad","隐私"],
-"Apagar dados": ["Erase data","Borrar datos","清除数据"],
 "Sair do jogo": ["Quit game","Salir del juego","退出游戏"],
 "Voltar ao mapa": ["Back to the map","Volver al mapa","返回地图"],
 "Apagar meu progresso": ["Erase my progress","Borrar mi progreso","清除我的进度"],
 "Voltar": ["Back","Volver","返回"],
-"Apagar tudo?": ["Erase everything?","¿Borrar todo?","清除全部数据？"],
 "Fases, estrelas, melhorias e itens voltam ao começo, {0}. Não dá para desfazer.": ["Stages, stars, upgrades and items go back to the beginning, {0}. This can't be undone.","Las fases, estrellas, mejoras y objetos vuelven al principio, {0}. No se puede deshacer.","关卡、星星、升级和道具都将重置，{0}。此操作无法撤销。"],
 "neste computador e na Nuvem Steam. Os deuses e as conquistas da Steam continuam com você": ["on this computer and in the Steam Cloud. You keep the gods and your Steam achievements","en este equipo y en Steam Cloud. Conservas los dioses y los logros de Steam","包括本电脑和 Steam 云存档。众神和 Steam 成就会保留"],
 "neste aparelho e no iCloud. O que você comprou com dinheiro continua no saldo": ["on this device and in iCloud. Anything you bought with money stays in your balance","en este dispositivo y en iCloud. Lo que compraste con dinero sigue en tu saldo","包括本设备和 iCloud。付费购买的内容会保留在余额中"],
-"Apagar": ["Erase","Borrar","清除"],
 "Progresso apagado": ["Progress erased","Progreso borrado","进度已清除"],
 "{0} furioso": ["Enraged {0}","{0} furioso","狂暴{0}"],
 "Chamar inimigo": ["Summon enemy","Llamar enemigo","召唤敌人"],
@@ -1194,7 +1194,15 @@ const TEXTOS = {
 "Já venceu uma fase? Jogue de novo em uma <b>dificuldade maior</b>: a estrela troca por outra mais valiosa.": ["Already beaten a stage? Play it again on a <b>harder difficulty</b>: the star is swapped for a more valuable one.","¿Ya superaste una fase? Juégala de nuevo en una <b>dificultad mayor</b>: la estrella se cambia por otra más valiosa.","已经通关？在<b>更高难度</b>下再玩一次，星星就会换成更珍贵的。"],
 "Um deus luta ao seu lado": ["A god fights by your side","Un dios lucha a tu lado","神明与你并肩作战"],
 "Usar agora": ["Use now","Usar ahora","立即使用"],
-"Toque para rever a chegada": ["Tap to replay the arrival","Toca para volver a ver la llegada","点击重温登场"]
+"Toque para rever a chegada": ["Tap to replay the arrival","Toca para volver a ver la llegada","点击重温登场"],
+"Começar do zero": ["Start over","Empezar de cero","从头开始"],
+"neste aparelho": ["on this device","en este dispositivo","仅限此设备"],
+"em todos os aparelhos em que você joga com esta conta": ["on every device where you play with this account","en todos los dispositivos donde juegas con esta cuenta","涵盖你使用此账号的所有设备"],
+"Começar do zero?": ["Start over?","¿Empezar de cero?","从头开始？"],
+"Para confirmar, digite este código:": ["To confirm, type this code:","Para confirmar, escribe este código:","请输入此代码以确认："],
+"Apagar o último número": ["Delete the last digit","Borrar el último número","删除最后一位"],
+"Apagar tudo": ["Erase everything","Borrar todo","全部清除"],
+"A aventura recomeça na fase 1.": ["The adventure starts again at stage 1.","La aventura vuelve a empezar en la fase 1.","冒险将从第1关重新开始。"]
 }; // português: [inglês, espanhol, chinês simplificado]
 const IDIOMAS = { pt: ['Português', 'pt-BR'], en: ['English', 'en-US'], es: ['Español', 'es-ES'], zh: ['简体中文', 'zh-CN'] };
 /* vale a escolha da pessoa; sem ela, a língua da Steam ou do aparelho; nas outras línguas, inglês */
@@ -3776,7 +3784,7 @@ const LOJA_WEB = (() => {
   let regua = null;
   if (icone) { document.documentElement.classList.add('icone'); regua = document.createElement('div'); regua.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;visibility:hidden;pointer-events:none'; document.body.append(regua); }
   const altura = () => regua ? Math.max(innerHeight, regua.offsetHeight) : innerHeight;
-  return { altura, versao: () => `Versão de teste 5 · ${innerWidth}×${innerHeight} · ${altura()}`, guarda: async () => {}, le: async () => [], liga: async () => {}, passos: /iPhone|iPod/.test(navigator.userAgent) && !icone, icone };
+  return { altura, versao: () => `Versão de teste 6 · ${innerWidth}×${innerHeight} · ${altura()}`, guarda: async () => {}, le: async () => [], liga: async () => {}, passos: /iPhone|iPod/.test(navigator.userAgent) && !icone, icone };
 })();
 </script>
 <script>
@@ -5004,14 +5012,26 @@ function passosTela() {
 /* Opções do mapa: som, música, tela cheia e ajuda */
 function opcoesModal() {
   sfx('click'); const cheia = temTela(), som = () => `${TRAD('Efeitos: {0}', S.opt.som ? TRAD('ligados') : TRAD('mudos'))}`, mus = () => `${TRAD('Música: {0}', S.opt.mus ? TRAD('ligada') : TRAD('muda'))}`;
-  const m = modal(`${topo(TRAD('Opções'))}<div class="pilha"><div class="par"><button class="bt claro" data-a="som">${som()}</button><button class="bt claro" data-a="mus">${mus()}</button></div><div class="par">${cheia ? `<button class="bt claro" data-a="tela">${TRAD('Tela cheia')}</button>` : ''}<button class="bt claro" data-a="ajuda">${TRAD('Como se joga')}</button>${APPLE ? `<button class="bt claro" data-a="priv">${TRAD('Privacidade')}</button>` : ''}</div><div class="par"><button class="bt claro" data-a="ling">${svg('globo')}${IDIOMAS[IDIOMA][0]}</button></div>${STEAM ? `<div class="par"><button class="bt claro" data-a="apaga">${TRAD('Apagar dados')}</button><button class="bt claro" data-a="fecha">${TRAD('Sair do jogo')}</button></div>` : ''}<button class="bt" data-a="vai" data-foco>${TRAD('Voltar ao mapa')}</button></div>${WEB ? `<p class="nota">${WEB.versao()}</p>` : ''}`, 'verde');
+  const m = modal(`${topo(TRAD('Opções'))}<div class="pilha"><div class="par"><button class="bt claro" data-a="som">${som()}</button><button class="bt claro" data-a="mus">${mus()}</button></div><div class="par">${cheia ? `<button class="bt claro" data-a="tela">${TRAD('Tela cheia')}</button>` : ''}<button class="bt claro" data-a="ajuda">${TRAD('Como se joga')}</button>${APPLE ? `<button class="bt claro" data-a="priv">${TRAD('Privacidade')}</button>` : ''}</div><div class="par"><button class="bt claro" data-a="ling">${svg('globo')}${IDIOMAS[IDIOMA][0]}</button>${LOJA && !WEB ? '' : `<button class="bt claro" data-a="apaga">${TRAD('Começar do zero')}</button>`}</div>${STEAM ? `<div class="par"><button class="bt claro" data-a="apaga">${TRAD('Começar do zero')}</button><button class="bt claro" data-a="fecha">${TRAD('Sair do jogo')}</button></div>` : ''}<button class="bt" data-a="vai" data-foco>${TRAD('Voltar ao mapa')}</button></div>${WEB ? `<p class="nota">${WEB.versao()}</p>` : ''}`, 'verde');
   m.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a; if (a === 'som') { S.opt.som = AU.som = S.opt.som ? 0 : 1; save(); b.textContent = som(); } if (a === 'mus') { S.opt.mus = AU.mus = S.opt.mus ? 0 : 1; setVol(); save(); b.textContent = mus(); } document.querySelectorAll('.bSom').forEach(q => q.innerHTML = svg(S.opt.som || S.opt.mus ? 'som' : 'mudo')); sfx('click'); if (a === 'tela') document.querySelector('.bTela').onclick(); if (a === 'ajuda') helpModal(); if (a === 'priv') privacidade(); if (a === 'ling') idiomaModal(opcoesModal); if (a === 'apaga') apagaTudo(opcoesModal); if (a === 'fecha') STEAM.sai(); if (a === 'vai') closeModal(); });
 }
 /* cada língua aparece com o próprio nome */
 function idiomaModal(volta) { sfx('click'); const m = modal(`${topo(`${svg('globo')} ${TRAD('Idioma')}`)}<div class="pilha linguas">${Object.entries(IDIOMAS).map(([k, [n, l]]) => `<button class="bt ${k === IDIOMA ? '' : 'claro'}" data-l="${k}" lang="${l}" ${k === IDIOMA ? 'data-foco aria-current="true"' : ''}>${n}</button>`).join('')}</div>`, 'verde', volta || null); m.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { sfx('click'); if (b.dataset.l === IDIOMA) return closeModal(); go(async () => { if (S.t) save(); trocaIdioma(b.dataset.l); await new Promise(() => {}); }); }); }
 function privacidade() { sfx('click'); modal(`${topo(TRAD('Privacidade'))}<div class="lei">${APPLE.politica}</div><footer><button class="bt claro" id="bApaga">${TRAD('Apagar meu progresso')}</button><button class="bt" data-foco id="bVoltaO">${TRAD('Voltar')}</button></footer>`, 'verde', opcoesModal); $('bVoltaO').onclick = () => { sfx('click'); closeModal(); };
   $('bApaga').onclick = () => { sfx('click'); apagaTudo(privacidade); }; }
-function apagaTudo(volta) { pergunta(TRAD('Apagar tudo?'), `<p>${TRAD('Fases, estrelas, melhorias e itens voltam ao começo, {0}. Não dá para desfazer.', STEAM ? TRAD('neste computador e na Nuvem Steam. Os deuses e as conquistas da Steam continuam com você') : TRAD('neste aparelho e no iCloud. O que você comprou com dinheiro continua no saldo'))}</p>`, TRAD('Apagar'), () => { const tx = S.tx, opt = S.opt; S = blank(); S.tx = tx; S.opt = opt; S.z = Date.now(); cur.hero = 'perseu'; save(); pushCloud(); showMap(); toast(`<b>${TRAD('Progresso apagado')}</b>`); }, volta); }
+/* começar do zero: só apaga depois que a pessoa digita o código que aparece na tela */
+function apagaTudo(volta) {
+  const pin = Array.from({ length: 4 }, () => Math.random() * 10 | 0).join(''); let d = '', trava = 0; const rotulo = n => n === 'x' ? TRAD('Apagar o último número') : n;
+  const m = modal(`<header><h2>${TRAD('Começar do zero?')}</h2></header><div class="zerar"><div><p>${TRAD('Fases, estrelas, melhorias e itens voltam ao começo, {0}. Não dá para desfazer.', STEAM ? TRAD('neste computador e na Nuvem Steam. Os deuses e as conquistas da Steam continuam com você') : APPLE ? TRAD('neste aparelho e no iCloud. O que você comprou com dinheiro continua no saldo') : WEB ? TRAD('neste aparelho') : TRAD('em todos os aparelhos em que você joga com esta conta'))}</p>
+    <p class="pede">${TRAD('Para confirmar, digite este código:')}</p><b class="pin">${pin}</b><div class="casas" role="status">${'<i></i>'.repeat(4)}</div></div>
+    <div class="teclado">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, 'x'].map(n => n === '' ? '<span></span>' : `<button data-n="${n}" aria-label="${rotulo(n)}">${n === 'x' ? svg('volta') : n}</button>`).join('')}</div></div>
+    <footer><button class="bt claro" id="pN">${TRAD('Cancelar')}</button><button class="bt" id="pS" disabled>${TRAD('Apagar tudo')}</button></footer>`, 'azul', volta);
+  const casas = [...m.querySelectorAll('.casas i')], pinta = () => { casas.forEach((c, i) => c.textContent = d[i] || ''); const ok = d === pin; m.querySelector('.casas').classList.toggle('certo', ok); $('pS').disabled = !ok; };
+  const tecla = n => { if (trava || d === pin && n !== 'x') return; d = n === 'x' ? d.slice(0, -1) : d + n; pinta(); if (d.length < 4) return sfx('click'); if (d === pin) return sfx('lvl'); trava = 1; sfx('nao'); m.querySelector('.casas').classList.add('errado'); setTimeout(() => { trava = 0; d = ''; if (m.isConnected) { m.querySelector('.casas').classList.remove('errado'); pinta(); } }, 550); };
+  m.querySelectorAll('[data-n]').forEach(b => b.onclick = () => tecla(b.dataset.n)); const f = e => { if (!m.isConnected) return removeEventListener('keydown', f); if (/^[0-9]$/.test(e.key)) tecla(e.key); else if (e.key === 'Backspace') tecla('x'); }; addEventListener('keydown', f);
+  $('pN').onclick = () => { sfx('click'); closeModal(); };
+  $('pS').onclick = () => { if (d !== pin) return; modal.cb = null; closeModal(); const tx = S.tx, opt = S.opt; S = blank(); S.tx = tx; S.opt = opt; S.z = Date.now(); cur.hero = 'perseu'; save(); pushCloud(); showMap(); toast(`<b>${TRAD('Progresso apagado')}</b><span>${TRAD('A aventura recomeça na fase 1.')}</span>`); };
+}
 /* chamar inimigos para testar: a caveira abre a lista, o botão ao lado repete o último */
 const MOB = { t: '', n: 1 }, MOBS = () => [...FKEYS.flatMap(k => k === 'cronos' || k === 'asterion' || k === 'tifao' ? [k, k + '!'] : [k])], mobN = k => k.endsWith('!') ? `${TRAD('{0} furioso', FOES[k.slice(0, -1)].nome)}` : FOES[k].nome, icM = k => k.endsWith('!') ? icF(k.slice(0, -1), 1) : icF(k);
 function mobsModal() {
