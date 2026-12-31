@@ -26,7 +26,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#1d140f;color:var(--in
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}button:disabled{cursor:not-allowed}
 h1,h2,h3{font-family:Titulo,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}p{margin:0}img{display:block;max-width:100%;pointer-events:none}
 :focus-visible{outline:4px solid #2f8fd0;outline-offset:2px}
-#app{position:fixed;inset:0;container:app/size}html.deitado{--sl:env(safe-area-inset-top,0px);--st:env(safe-area-inset-right,0px);--sr:env(safe-area-inset-bottom,0px);--sb:env(safe-area-inset-left,0px)}html.deitado #app{inset:auto;top:0;left:100vw;transform-origin:0 0;transform:rotate(90deg)}
+#app{position:fixed;inset:0;container:app/size}html.deitado{--sl:env(safe-area-inset-top,0px);--st:env(safe-area-inset-right,0px);--sr:env(safe-area-inset-bottom,0px);--sb:env(safe-area-inset-left,0px)}html.icone,html.icone body{height:100vh}html.icone #app{bottom:auto;height:100vh}html.deitado #app{inset:auto;top:0;left:100vw;transform-origin:0 0;transform:rotate(90deg)}
 #vire{position:fixed;inset:0;z-index:90;display:none;place-content:center;justify-items:center;gap:18px;background:rgba(22,14,10,.9);color:#fff3d2;font:400 24px/1.2 Titulo,Impact,sans-serif;text-align:center;padding:30px}#vire.on{display:grid}#vire i{width:58px;height:100px;border:6px solid var(--ouro);border-radius:12px;animation:vire 1.3s infinite ease-in-out alternate}@keyframes vire{0%,20%{transform:none}80%,to{transform:rotate(-90deg)}}
 #tela{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .cena{position:absolute;inset:0;pointer-events:none;display:none}.cena button,.cena a{pointer-events:auto}
@@ -3711,7 +3711,12 @@ const PLATEIA = [[7,1017.9,625.4,1,0,0],[11,981.6,633.8,1,0,0],[2,944.6,639.1,1,
 /* ===== Só na versão de teste com link próprio: sem ranking, sem ferramentas de teste e com o caminho da tela cheia no iPhone ===== */
 const LOJA_WEB = (() => {
   const icone = navigator.standalone === true || matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;
-  return { guarda: async () => {}, le: async () => [], liga: async () => {}, passos: /iPhone|iPod/.test(navigator.userAgent) && !icone, icone };
+  /* iOS 26: aberto pelo ícone com o celular em pé, o navegador informa a altura sem a barra de status e sobra uma faixa embaixo.
+     Com a página em 100vh a tela inteira volta; a régua mede essa altura de verdade */
+  let regua = null;
+  if (icone) { document.documentElement.classList.add('icone'); regua = document.createElement('div'); regua.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;visibility:hidden;pointer-events:none'; document.body.append(regua); }
+  const altura = () => regua ? Math.max(innerHeight, regua.offsetHeight) : innerHeight;
+  return { altura, versao: () => `Versão de teste 2 · ${innerWidth}×${innerHeight} · ${altura()}`, guarda: async () => {}, le: async () => [], liga: async () => {}, passos: /iPhone|iPod/.test(navigator.userAgent) && !icone, icone };
 })();
 </script>
 <script>
@@ -4730,7 +4735,7 @@ function passosTela() {
 /* Opções do mapa: som, música, tela cheia e ajuda */
 function opcoesModal() {
   sfx('click'); const cheia = temTela(), som = () => `${TRAD('Efeitos: {0}', S.opt.som ? TRAD('ligados') : TRAD('mudos'))}`, mus = () => `${TRAD('Música: {0}', S.opt.mus ? TRAD('ligada') : TRAD('muda'))}`;
-  const m = modal(`${topo(TRAD('Opções'))}<div class="pilha"><div class="par"><button class="bt claro" data-a="som">${som()}</button><button class="bt claro" data-a="mus">${mus()}</button></div><div class="par">${cheia ? `<button class="bt claro" data-a="tela">${TRAD('Tela cheia')}</button>` : ''}<button class="bt claro" data-a="ajuda">${TRAD('Como se joga')}</button>${APPLE ? `<button class="bt claro" data-a="priv">${TRAD('Privacidade')}</button>` : ''}</div><div class="par"><button class="bt claro" data-a="ling">${svg('globo')}${IDIOMAS[IDIOMA][0]}</button></div>${STEAM ? `<div class="par"><button class="bt claro" data-a="apaga">${TRAD('Apagar dados')}</button><button class="bt claro" data-a="fecha">${TRAD('Sair do jogo')}</button></div>` : ''}<button class="bt" data-a="vai" data-foco>${TRAD('Voltar ao mapa')}</button></div>`, 'verde');
+  const m = modal(`${topo(TRAD('Opções'))}<div class="pilha"><div class="par"><button class="bt claro" data-a="som">${som()}</button><button class="bt claro" data-a="mus">${mus()}</button></div><div class="par">${cheia ? `<button class="bt claro" data-a="tela">${TRAD('Tela cheia')}</button>` : ''}<button class="bt claro" data-a="ajuda">${TRAD('Como se joga')}</button>${APPLE ? `<button class="bt claro" data-a="priv">${TRAD('Privacidade')}</button>` : ''}</div><div class="par"><button class="bt claro" data-a="ling">${svg('globo')}${IDIOMAS[IDIOMA][0]}</button></div>${STEAM ? `<div class="par"><button class="bt claro" data-a="apaga">${TRAD('Apagar dados')}</button><button class="bt claro" data-a="fecha">${TRAD('Sair do jogo')}</button></div>` : ''}<button class="bt" data-a="vai" data-foco>${TRAD('Voltar ao mapa')}</button></div>${WEB ? `<p class="nota">${WEB.versao()}</p>` : ''}`, 'verde');
   m.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a; if (a === 'som') { S.opt.som = AU.som = S.opt.som ? 0 : 1; save(); b.textContent = som(); } if (a === 'mus') { S.opt.mus = AU.mus = S.opt.mus ? 0 : 1; setVol(); save(); b.textContent = mus(); } document.querySelectorAll('.bSom').forEach(q => q.innerHTML = svg(S.opt.som || S.opt.mus ? 'som' : 'mudo')); sfx('click'); if (a === 'tela') document.querySelector('.bTela').onclick(); if (a === 'ajuda') helpModal(); if (a === 'priv') privacidade(); if (a === 'ling') idiomaModal(opcoesModal); if (a === 'apaga') apagaTudo(opcoesModal); if (a === 'fecha') STEAM.sai(); if (a === 'vai') closeModal(); });
 }
 /* cada língua aparece com o próprio nome */
@@ -4902,9 +4907,10 @@ function setSpeed() { speed = speed % 3 + 1; $('vel').textContent = speed + 'x';
 /* No celular em pé, a página inteira é girada 90 graus: o jogo fica sempre na horizontal, mesmo com o giro automático desligado */
 let deitado = false;
 function orienta() {
-  const w = innerWidth, h = innerHeight, d = matchMedia('(pointer:coarse)').matches && h > w && w < 620, a = $('app'); a.style.width = d ? h + 'px' : ''; a.style.height = d ? w + 'px' : '';
+  const w = innerWidth, h = WEB ? WEB.altura() : innerHeight, d = matchMedia('(pointer:coarse)').matches && h > w && w < 620, a = $('app'); a.style.width = d ? h + 'px' : ''; a.style.height = d ? w + 'px' : '';
   if (d !== deitado) { deitado = d; document.documentElement.classList.toggle('deitado', d); PT.clear(); drag = null; if (d && !orienta.viu) { orienta.viu = 1; const v = $('vire'); v.className = 'on'; const f = () => { v.className = ''; }; v.onpointerdown = f; setTimeout(f, 2600); } }
 }
+if (WEB?.icone) { for (const t of [60, 400, 1500]) setTimeout(() => dispatchEvent(new Event('resize')), t); addEventListener('scroll', () => { if (scrollY || scrollX) scrollTo(0, 0); }); }
 const ponto = e => { if (deitado) return [e.clientY, innerWidth - e.clientX]; const r = cvs.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 const PT = new Map(); let drag = null; addEventListener('resize', orienta); screen.orientation?.addEventListener?.('change', orienta);
 cvs.addEventListener('pointerdown', e => { auInit(); touch = e.pointerType !== 'mouse'; const [X, Y] = ponto(e); PT.set(e.pointerId, [X, Y]); try { cvs.setPointerCapture(e.pointerId); } catch (_) {} if (PT.size === 1) drag = { x: X, y: Y, cx: V.x, cy: V.y, pan: MAPA?.pan || 0, panY: MAPA?.panY || 0, mv: false }; else if (PT.size === 2) { const [a, b] = [...PT.values()]; drag = { pinch: dist(...a, ...b), z: V.z, mv: true }; } });
