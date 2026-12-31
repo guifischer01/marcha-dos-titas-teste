@@ -1,0 +1,22 @@
+{
+ "name": "Marcha dos Titãs",
+ "short_name": "Marcha Titãs",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#1d140f",
+ "theme_color": "#1d140f",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
